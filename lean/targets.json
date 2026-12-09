@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120207-D98B-LiuCtlnLogarithmicLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $Q_n$ be the set of ratios $q$ for which some nondegenerate, non-clique combinatorial threshold-linear network (CTLN) on exactly $n$ neurons has a linearly stable full-support fixed point at legal parameters with ratio $q$. Let $q^*(n)=\\sup Q_n$, with $q^*(n)=1$ when $Q_n$ is empty.\n\nIs $q^*(n)=\\Omega(\\log n)$? That is, do there exist a real $a>0$ and an integer $n_0\\ge 1$ such that $q^*(n)\\ge a\\log n$ for every integer $n\\ge n_0$? Equivalently, after allowing the constant and threshold to change, for every such $n$ one can find $q\\in Q_n$ with $q\\ge a\\log n$. The logarithm is natural.",
+          "title": "Liu’s logarithmic lower-bound question for the CTLN stability threshold",
+          "value": "The question asks for a quantitative rate of divergence valid at every sufficiently large network size. A logarithmic lower bound gives a uniform growth guarantee for the inhibition ratio compatible with a stable non-clique full-support fixed point."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $Q_n$ 为满足下述条件的比值 $q$ 所成的集合。存在一个恰有 $n$ 个神经元的非退化组合阈值线性网络（CTLN），其底层有向图并非团，且在比值为 $q$ 的合法参数下具有线性稳定的全支撑不动点。令 $q^*(n)=\\sup Q_n$，并约定当 $Q_n$ 为空时 $q^*(n)=1$。\n\n是否有 $q^*(n)=\\Omega(\\log n)$？也就是说，是否存在实数 $a>0$ 和整数 $n_0\\ge 1$，使每个整数 $n\\ge n_0$ 都满足 $q^*(n)\\ge a\\log n$？允许调整常数和门槛时，这等价于对每个充分大的整数 $n$ 都能找到 $q\\in Q_n$ 满足 $q\\ge a\\log n$。这里取自然对数。",
+          "title": "Liu 的组合阈值线性网络稳定性阈值的对数下界问题",
+          "value": "该问题要求对每个充分大的网络规模给出统一的发散速率。若成立，则允许非团网络具有线性稳定全支撑不动点的抑制比值，至少可以随规模按对数量级增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Weida Liu"
+        ],
+        "locator": "arXiv:2612.00072v2. §5, “Discussion and Open Questions,” p. 11, final sentence of the opening paragraph, the alternative $q^*(n)=\\Omega(\\log n)$. Definitions in §1, p. 2 (threshold), and §2, p. 3, equation (3) and the paragraph before Lemma 2.1 (witness).",
+        "path": "README.md",
+        "prior_credit": "Weida Liu posed the logarithmic lower-bound question in §5 and established qualitative divergence in Theorem 1.1. Liu cites Geneson for the linear upper bound. TrureTuring records a Lean proof of the logarithmic lower bound via exact-size witnesses in exists_logarithmic_witnesses.",
+        "revision": "fe7c39ec2dba55c968676c5b3e5b8ca3d480b95e",
+        "sha256": "ad7cfa748284227d41ffa4fbc0d221fa490c4f39379ead55ffc16b7d59098dd7"
+      },
+      "state": "preparing",
+      "target_digest": "f3c0d245720db4cf9f0629d78354c5ca5402f3fdf2191a3a7ed5285e85532110"
+    }
+  }
 }
