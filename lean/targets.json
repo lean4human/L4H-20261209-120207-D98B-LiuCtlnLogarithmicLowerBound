@@ -28,11 +28,11 @@
         "authors": [
           "Weida Liu"
         ],
-        "locator": "arXiv:2612.00072v2. §5, “Discussion and Open Questions,” p. 11, final sentence of the opening paragraph, the alternative $q^*(n)=\\Omega(\\log n)$. Definitions in §1, p. 2 (threshold), and §2, p. 3, equation (3) and the paragraph before Lemma 2.1 (witness).",
+        "locator": "Weida Liu, arXiv:2612.00072v2. Section Five, page eleven, final sentence of the opening paragraph, the logarithmic lower-bound alternative. The threshold is defined in Section One, page two. The matrix and witness conditions are in Section Two, page three, Equation Three and the paragraph before Lemma Two dot One.",
         "path": "README.md",
-        "prior_credit": "Weida Liu posed the logarithmic lower-bound question in §5 and established qualitative divergence in Theorem 1.1. Liu cites Geneson for the linear upper bound. TrureTuring records a Lean proof of the logarithmic lower bound via exact-size witnesses in exists_logarithmic_witnesses.",
-        "revision": "fe7c39ec2dba55c968676c5b3e5b8ca3d480b95e",
-        "sha256": "ad7cfa748284227d41ffa4fbc0d221fa490c4f39379ead55ffc16b7d59098dd7"
+        "prior_credit": "Weida Liu posed the logarithmic lower-bound question and established qualitative divergence in Theorem One dot One. Liu credits J. Geneson for the linear upper bound. Trureturing proves the logarithmic lower bound by constructing a witness at each sufficiently large integer size.",
+        "revision": "f4373cf265a81e081045f67736de0f923933ebb4",
+        "sha256": "aaace4ff1acb6fcd5f528a0e046c4037f5dd0407d7b7816bf08f578585a973b6"
       },
       "state": "preparing",
       "target_digest": "f3c0d245720db4cf9f0629d78354c5ca5402f3fdf2191a3a7ed5285e85532110"
