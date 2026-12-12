@@ -24,6 +24,30 @@
           "value": "该问题要求对每个充分大的网络规模给出统一的发散速率。若成立，则允许非团网络具有线性稳定全支撑不动点的抑制比值，至少可以随规模按对数量级增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The eventual cutoff can be increased to a positive size and until the logarithmic bound is above one. The imaginary axis is excluded by positive stability, and the empty vertex subset is excluded from the nondegeneracy checks.",
+        "correspondence": {
+          "conclusion": "A single positive logarithmic coefficient works at every sufficiently large integer size, with a legal witness ratio chosen for each size.",
+          "correspondence": "A witnessed ratio gives the supremum lower bound. Conversely, sufficiently large sizes exclude an empty witness set and halving the coefficient makes the required witness bound strictly below the supremum.",
+          "definitions": "Section One defines the threshold by a supremum and the empty-set convention. Section Two defines the exact-size witness using the non-edge matrix, positive stability and global nondegeneracy.",
+          "hypotheses": "The witness has a loopless directed graph with a missing arc, legal real parameters at the selected ratio and a strictly positive full-support vector for unit drive.",
+          "reviewer": "site-review-fFhBm3SsgWqCH74XsQy6t4UB-CmAZAbW9wY_RD_JcQU",
+          "scope": "The target addresses the logarithmic alternative in Liu’s discussion. The square-root lower bound and linear-order question are further alternatives in that same sentence.",
+          "source_statement": "The final sentence of the opening paragraph of Section Five on page eleven in Liu’s second arXiv version explicitly asks about a logarithmic lower bound for the non-clique stability threshold."
+        },
+        "dependencies": "The source comparison uses the threshold definition and upper bound on page two, Equation Three and the witness definitions on page three, and the explicit question on page eleven.",
+        "domains": "Sizes are natural numbers, and both the coefficient and witness ratios are real. Graph vertices are finite indices, fixed-point coordinates are real, and eigenvalues are tested over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "69d97b7aab8b2680b8a3f0b07c56e911d1126cc12a286837d8e52097be1caced",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3007a72eac2e5bc2544e92cb1923746ed867901d9ae9d5422824fb88c0337c7"
+        },
+        "nonvacuity": "The size quantifier has arbitrarily large instances. At every size above the cutoff the target requires a graph, parameters and a positive solution with the specified spectral and determinant conditions.",
+        "preparer": "site-publication-f4373cf265a81e081045f67736de0f923933ebb4",
+        "reviewer": "site-review-fFhBm3SsgWqCH74XsQy6t4UB-CmAZAbW9wY_RD_JcQU",
+        "source_sha256": "aaace4ff1acb6fcd5f528a0e046c4037f5dd0407d7b7816bf08f578585a973b6",
+        "target_digest": "f3c0d245720db4cf9f0629d78354c5ca5402f3fdf2191a3a7ed5285e85532110"
+      },
       "source": {
         "authors": [
           "Weida Liu"
@@ -34,7 +58,7 @@
         "revision": "f4373cf265a81e081045f67736de0f923933ebb4",
         "sha256": "aaace4ff1acb6fcd5f528a0e046c4037f5dd0407d7b7816bf08f578585a973b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f3c0d245720db4cf9f0629d78354c5ca5402f3fdf2191a3a7ed5285e85532110"
     }
   }
