@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper assigns threshold one to an empty set of ratios. The eventual lower bound exceeds one after increasing the cutoff, which excludes that case in the reverse implication.",
+      "clause": "threshold-witness-set",
+      "conclusion": "Every witness gives a member of the set and hence a lower bound for the threshold, using the finite upper bound cited in Section One.",
+      "definitions": "Section One defines the threshold as the supremum of all admissible ratios. The manuscript names that set and Lean defines its membership by the witness predicate.",
+      "dependencies": "The translation uses the definition just before Theorem One dot One and the finite upper bound credited to Geneson for sufficiently large sizes.",
+      "hypotheses": "The graph and fixed point have exactly the prescribed size. Legal parameters, a missing arc, full support, linear stability and global nondegeneracy all occur in the predicate.",
+      "nonvacuity": "The existence of a witness is a substantive condition for each sufficiently large size. An empty set at any such size cannot satisfy the Lean target.",
+      "quantifiers": "For each positive integer size and each real ratio, membership requires existence of one graph, one legal parameter pair and a full-support fixed point at that ratio.",
+      "scope_and_credit": "Weida Liu defines the threshold in the original paper. The witness predicate encodes the logarithmic question in Section Five using that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sizes zero and one the missing-arc requirement fails. The asymptotic target permits a cutoff above both sizes.",
+      "clause": "non-clique-graph",
+      "conclusion": "A missing arc is equivalent to the graph failing to be a bidirected clique, in agreement with the nonzero non-edge matrix criterion.",
+      "definitions": "A zero diagonal and binary entries encode a loopless directed graph. The first matrix index is the target and the second is the source.",
+      "dependencies": "The correspondence uses the non-edge convention immediately before Equation Three and the finite vertex index type in the Lean witness.",
+      "hypotheses": "The carrier has exactly the specified number of vertices. At least one entry off the diagonal must be one, as in Section Two.",
+      "nonvacuity": "The existential requirement selects an actual missing arc and excludes the zero matrix even though zero entries satisfy the binary and diagonal conditions.",
+      "quantifiers": "The statement chooses a graph at the prescribed size, checks every matrix entry and diagonal entry, and requires at least one distinct target and source with a missing arc.",
+      "scope_and_credit": "The loopless digraph and non-clique conventions are Liu’s. Both directions of an arc are determined separately by the indexed non-edge entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive epsilon makes the ratio meaningful. Positive delta makes one plus delta nonzero, and equality at the legal-range boundary is excluded.",
+      "clause": "legal-parameters",
+      "conclusion": "The equality in Lean fixes the ratio exactly and its strict lower bound is one, consistent with the legal parameter range in the paper.",
+      "definitions": "The ratio is delta times one minus epsilon divided by epsilon, exactly as in Section One after Equation One.",
+      "dependencies": "Section One specifies the legal range and Lemma Two dot One explicitly gives the same fixed-ratio parameterization.",
+      "hypotheses": "Both parameters are positive and epsilon is strictly below delta divided by one plus delta. The additional bound epsilon less than one follows because delta is positive.",
+      "nonvacuity": "For any real ratio greater than one, any epsilon strictly between zero and one gives a positive legal delta on the fixed-ratio curve. The remaining witness requirements are separate conditions.",
+      "quantifiers": "For the real ratio selected at the given size the witness requires existence of one pair of real parameters satisfying all the legal-range conditions.",
+      "scope_and_credit": "The legal-range and ratio conventions are Liu’s. They apply to each exact-size witness used to interpret the logarithmic lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero diagonal of the non-edge matrix ensures that only the identity and all-ones terms contribute on the diagonal.",
+      "clause": "network-matrix",
+      "conclusion": "The resulting matrix has diagonal one, entry one minus epsilon at an arc and entry one plus delta at a missing arc off the diagonal, as required for identity minus the weight matrix.",
+      "definitions": "The scalar identity term, the constant-entry matrix and the scaled non-edge matrix implement Equation Three with its all-ones matrix.",
+      "dependencies": "The equality uses the definition of the weight entries in Section One and Equation Three in Section Two.",
+      "hypotheses": "The identity and all-ones matrices share the indices of the binary non-edge matrix. The uniform external drive is scaled to one as at the start of Section Two.",
+      "nonvacuity": "The specified expression constructs the matrix from the selected graph and parameters. Its invertibility, stable spectrum and positive solve are checked separately.",
+      "quantifiers": "For each selected non-edge matrix and legal pair the expression specifies every entry of the real square network matrix of the given size.",
+      "scope_and_credit": "Equation Three and the drive normalization come from Liu. The same matrix enters the fixed-point, stability and nondegeneracy requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate would give a smaller support and is excluded. The all-ones right-hand side comes from positive uniform drive normalized to one.",
+      "clause": "positive-fixed-point",
+      "conclusion": "A vector satisfying this equation and positivity is a full-support fixed point, whose linear stability is certified by the next conjunct.",
+      "definitions": "At unit drive the full-support fixed-point equation is the real matrix applied to the vector equaling the all-ones vector.",
+      "dependencies": "The paragraph after Equation Three gives both the full-support equation and the positive-stability criterion.",
+      "hypotheses": "All coordinates must be positive, so the positive branch of the threshold-linear dynamics is active at every neuron.",
+      "nonvacuity": "The fixed-point conjunct requires an actual positive solution. Nonsingularity alone would only ensure a unique solution and would leave its signs undetermined.",
+      "quantifiers": "For each candidate network the witness chooses a real vector indexed by the neurons and quantifies over every coordinate to require strict positivity.",
+      "scope_and_credit": "The full-support condition and drive normalization are Liu’s. This clause concerns the fixed point on every neuron of the chosen graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The use of a weak inequality on the excluded half-plane rules out eigenvalues on the imaginary axis, including zero.",
+      "clause": "linear-stability",
+      "conclusion": "Nonvanishing throughout the closed left half-plane is equivalent to every complex eigenvalue having positive real part, the required stability direction for identity minus the weight matrix.",
+      "definitions": "A complex number is an eigenvalue precisely when the determinant of its scalar identity matrix minus the complexified network matrix vanishes.",
+      "dependencies": "Section Two after Equation Three identifies this spectral property with linear stability at a full-support point. The witness applies the determinant predicate to the complexified matrix.",
+      "hypotheses": "The tested matrix is the real matrix from Equation Three with its entries viewed as complex numbers, which accounts for nonreal eigenvalues.",
+      "nonvacuity": "The spectral requirement is a real restriction on the selected graph and parameters. A positive fixed point alone does not guarantee it.",
+      "quantifiers": "Lean quantifies over every complex number in the closed left half-plane, thereby checking all possible nonpositive-real-part eigenvalues.",
+      "scope_and_credit": "Liu calls this property positive stability. The upstream declaration uses the same determinant test for the full matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex subset is excluded explicitly. Singletons and the entire vertex set are included in the same universal check.",
+      "clause": "global-nondegeneracy",
+      "conclusion": "The resulting universal predicate exactly expresses Liu’s global nondegeneracy condition and is required of the witness matrix.",
+      "definitions": "A principal matrix restricts rows and columns to the same vertex subset. The additional matrix replaces one column with the uniform-input all-ones vector.",
+      "dependencies": "The nondegeneracy definition is the last part of the paragraph before Lemma Two dot One. Lean uses principal submatrices and column updates.",
+      "hypotheses": "The original restricted matrix and every one-column replacement must each have nonzero determinant over the reals.",
+      "nonvacuity": "Each witness must satisfy the condition on proper nonempty supports as well as full support. Checking only the full matrix would omit the other determinants.",
+      "quantifiers": "The predicate checks every nonempty subset of vertices and, within each subset, every possible column of the corresponding principal matrix.",
+      "scope_and_credit": "The global requirement is from Liu’s paper. It is also present in the Trureturing witness and is stronger than checking full-support nondegeneracy alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing the cutoff discards small sizes and excludes the empty-set convention in the reverse direction. Selecting a ratio below the supremum allows for a supremum that is never attained.",
+      "clause": "eventual-logarithmic-lower-bound",
+      "conclusion": "Any witnessed ratio bounds the supremum from below. Conversely after increasing the cutoff so the lower bound exceeds one, half the positive logarithmic bound lies strictly below the nonempty bounded set’s supremum and a qualifying ratio exists.",
+      "definitions": "The manuscript expands the logarithmic lower-bound notation into an eventual inequality. Lean uses the natural logarithm of the size cast to a real number.",
+      "dependencies": "The equivalence uses the threshold definition in Section One, the cited finite upper bound for large sizes and the first alternative posed in Section Five.",
+      "hypotheses": "The Lean cutoff can be increased to at least one. Each chosen ratio must satisfy the full legal exact-size witness definition.",
+      "nonvacuity": "Every sufficiently large integer size must supply a real legal ratio with a stable non-clique witness. An infinite subsequence of sizes or eventual existence at each separately fixed ratio would leave this obligation open.",
+      "quantifiers": "A single positive real constant and natural cutoff are chosen before the universal size quantifier. For each size the ratio and its network witness may vary.",
+      "scope_and_credit": "Weida Liu posed the logarithmic lower bound. Trureturing later proved it by exact-size witnesses, as recorded by the fixed upstream theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3007a72eac2e5bc2544e92cb1923746ed867901d9ae9d5422824fb88c0337c7",
+  "repository": "lean4human/L4H-20261209-120207-D98B-LiuCtlnLogarithmicLowerBound",
+  "reviewer_operation": "site-review-fFhBm3SsgWqCH74XsQy6t4UB-CmAZAbW9wY_RD_JcQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements express the logarithmic alternative from page eleven. The exact-size graph, parameter, fixed-point, spectral and determinant requirements follow pages two and three. The clauses account for the eventual quantifiers and both directions of the witness reformulation, including the empty-set convention and possible nonattainment of the supremum.",
+  "source_digest": "aaace4ff1acb6fcd5f528a0e046c4037f5dd0407d7b7816bf08f578585a973b6",
+  "target_id": "proposition"
+}

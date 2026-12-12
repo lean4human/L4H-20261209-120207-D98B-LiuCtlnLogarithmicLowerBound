@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $Q_n$ be the set of ratios $q$ for which some nondegenerate, non-clique combinatorial threshold-linear network (CTLN) on exactly $n$ neurons has a linearly stable full-support fixed point at legal parameters with ratio $q$. Let $q^*(n)=\\sup Q_n$, with $q^*(n)=1$ when $Q_n$ is empty.",
+      "id": "threshold-witness-set",
+      "lean_fragment": "def liuCtlnHasWitness (n : ℕ) (q : ℝ) : Prop :=\n  1 < q ∧\n    ∃ N : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, N i j = 0 ∨ N i j = 1) ∧\n      (∀ i, N i i = 0) ∧\n      (∃ target source, target ≠ source ∧ N target source = 1) ∧\n      ∃ ε δ : ℝ, 0 < ε ∧ ε < 1 ∧ 0 < δ ∧ ε < δ / (1 + δ) ∧\n        δ * (1 - ε) / ε = q ∧\n        let A := liuCtlnMatrix N ε δ\n        (∃ x : Fin n → ℝ, (∀ i, 0 < x i) ∧ A *ᵥ x = 1) ∧\n        liuCtlnPositiveStable (A.map Complex.ofReal) ∧ liuCtlnNondegenerate A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take a loopless directed graph on $n$ vertices. Its binary non-edge matrix $N$ has zero diagonal and, for distinct $i,j$, has $N_{ij}=1$ exactly when the arc $j\\to i$ is absent. A non-clique graph has at least one such missing arc.",
+      "id": "non-clique-graph",
+      "lean_fragment": "    ∃ N : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, N i j = 0 ∨ N i j = 1) ∧\n      (∀ i, N i i = 0) ∧\n      (∃ target source, target ≠ source ∧ N target source = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters are real with $\\varepsilon,\\delta>0$ and $\\varepsilon<\\delta/(1+\\delta)$. The exact ratio is $q=\\delta(1-\\varepsilon)/\\varepsilon>1$.",
+      "id": "legal-parameters",
+      "lean_fragment": "  1 < q ∧\n    ∃ N : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, N i j = 0 ∨ N i j = 1) ∧\n      (∀ i, N i i = 0) ∧\n      (∃ target source, target ≠ source ∧ N target source = 1) ∧\n      ∃ ε δ : ℝ, 0 < ε ∧ ε < 1 ∧ 0 < δ ∧ ε < δ / (1 + δ) ∧\n        δ * (1 - ε) / ε = q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the uniform external drive scaled to one, set $A=I-W=\\varepsilon I+(1-\\varepsilon)J+(\\delta+\\varepsilon)N$, where $J$ is the all-ones matrix.",
+      "id": "network-matrix",
+      "lean_fragment": "noncomputable def liuCtlnMatrix {n : ℕ} (N : Matrix (Fin n) (Fin n) ℝ) (ε δ : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  ε • (1 : Matrix (Fin n) (Fin n) ℝ) + Matrix.of (fun _ _ => 1 - ε) + (δ + ε) • N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linearly stable full-support fixed point is a vector $x$ with every $x_i>0$ and $Ax=\\mathbf{1}$",
+      "id": "positive-fixed-point",
+      "lean_fragment": "        let A := liuCtlnMatrix N ε δ\n        (∃ x : Fin n → ℝ, (∀ i, 0 < x i) ∧ A *ᵥ x = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linearly stable full-support fixed point is a vector $x$ with every $x_i>0$ and $Ax=\\mathbf{1}$, with every complex eigenvalue of $A$ having positive real part.",
+      "id": "linear-stability",
+      "lean_fragment": "/-- The complex spectrum lies in the open right half-plane. -/\ndef liuCtlnPositiveStable {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∀ z : ℂ, z.re ≤ 0 → (z • (1 : Matrix (Fin n) (Fin n) ℂ) - A).det ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nondegeneracy means that for every nonempty vertex subset, its principal submatrix of $A$ is nonsingular, as is each matrix obtained by replacing any single column of that submatrix by the all-ones vector.",
+      "id": "global-nondegeneracy",
+      "lean_fragment": "def liuCtlnNondegenerate {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ s : Finset (Fin n), s.Nonempty →\n    let B : Matrix ↥s ↥s ℝ := A.submatrix (fun i : ↥s => i.val) (fun j : ↥s => j.val)\n    B.det ≠ 0 ∧ ∀ j : ↥s, (B.updateCol j (fun _ => 1)).det ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $q^*(n)=\\Omega(\\log n)$? That is, do there exist a real $a>0$ and an integer $n_0\\ge 1$ such that $q^*(n)\\ge a\\log n$ for every integer $n\\ge n_0$? Equivalently, after allowing the constant and threshold to change, for every such $n$ one can find $q\\in Q_n$ with $q\\ge a\\log n$. The logarithm is natural.",
+      "id": "eventual-logarithmic-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n    ∃ q : ℝ, a * Real.log (n : ℝ) ≤ q ∧ liuCtlnHasWitness n q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f4373cf265a81e081045f67736de0f923933ebb4",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the logarithmic lower bound by requiring that every sufficiently large size admit a non-clique network with a stable full-support fixed point at an inhibition ratio at least a fixed positive multiple of the natural logarithm of its size.",
+      "credit": "Weida Liu posed this question and proved qualitative divergence. Liu credits J. Geneson for the linear upper bound. Trureturing supplied the proof of the logarithmic lower bound by constructing witnesses of each sufficiently large size.",
+      "motivation": "Liu proved that the stability threshold diverges. A logarithmic lower bound measures how fast it must grow and applies at every sufficiently large network size.",
+      "statement": "For each positive integer $n$, let $Q_n$ be the set of ratios $q$ for which some nondegenerate, non-clique combinatorial threshold-linear network (CTLN) on exactly $n$ neurons has a linearly stable full-support fixed point at legal parameters with ratio $q$. Let $q^*(n)=\\sup Q_n$, with $q^*(n)=1$ when $Q_n$ is empty.\n\nIs $q^*(n)=\\Omega(\\log n)$? That is, do there exist a real $a>0$ and an integer $n_0\\ge 1$ such that $q^*(n)\\ge a\\log n$ for every integer $n\\ge n_0$? Equivalently, after allowing the constant and threshold to change, for every such $n$ one can find $q\\in Q_n$ with $q\\ge a\\log n$. The logarithm is natural.",
+      "title": "Liu’s logarithmic lower-bound question for the CTLN stability threshold"
+    },
+    "zh": {
+      "contribution": "形式化目标要求每个充分大的规模都存在一个具有线性稳定全支撑不动点的非团网络，其抑制比值至少是网络规模自然对数的某个固定正常数倍。",
+      "credit": "Weida Liu 提出这项问题并证明阈值定性发散，将线性上界归功于 J. Geneson。Trureturing 在每个充分大的规模构造见证，从而证明对数下界。",
+      "motivation": "Liu 已证明稳定性阈值随网络规模趋于无穷。对数下界量化了这种增长，并要求它在每个充分大的规模成立。",
+      "statement": "对每个正整数 $n$，记 $Q_n$ 为满足下述条件的比值 $q$ 所成的集合。存在一个恰有 $n$ 个神经元的非退化组合阈值线性网络（CTLN），其底层有向图并非团，且在比值为 $q$ 的合法参数下具有线性稳定的全支撑不动点。令 $q^*(n)=\\sup Q_n$，并约定当 $Q_n$ 为空时 $q^*(n)=1$。\n\n是否有 $q^*(n)=\\Omega(\\log n)$？也就是说，是否存在实数 $a>0$ 和整数 $n_0\\ge 1$，使每个整数 $n\\ge n_0$ 都满足 $q^*(n)\\ge a\\log n$？允许调整常数和门槛时，这等价于对每个充分大的整数 $n$ 都能找到 $q\\in Q_n$ 满足 $q\\ge a\\log n$。这里取自然对数。",
+      "title": "Liu 的组合阈值线性网络稳定性阈值的对数下界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120207-D98B-LiuCtlnLogarithmicLowerBound",
+  "review_scope": {
+    "boundary_cases": "The eventual cutoff can be increased to a positive size and until the logarithmic bound is above one. The imaginary axis is excluded by positive stability, and the empty vertex subset is excluded from the nondegeneracy checks.",
+    "correspondence": {
+      "conclusion": "A single positive logarithmic coefficient works at every sufficiently large integer size, with a legal witness ratio chosen for each size.",
+      "correspondence": "A witnessed ratio gives the supremum lower bound. Conversely, sufficiently large sizes exclude an empty witness set and halving the coefficient makes the required witness bound strictly below the supremum.",
+      "definitions": "Section One defines the threshold by a supremum and the empty-set convention. Section Two defines the exact-size witness using the non-edge matrix, positive stability and global nondegeneracy.",
+      "hypotheses": "The witness has a loopless directed graph with a missing arc, legal real parameters at the selected ratio and a strictly positive full-support vector for unit drive.",
+      "reviewer": "site-review-fFhBm3SsgWqCH74XsQy6t4UB-CmAZAbW9wY_RD_JcQU",
+      "scope": "The target addresses the logarithmic alternative in Liu’s discussion. The square-root lower bound and linear-order question are further alternatives in that same sentence.",
+      "source_statement": "The final sentence of the opening paragraph of Section Five on page eleven in Liu’s second arXiv version explicitly asks about a logarithmic lower bound for the non-clique stability threshold."
+    },
+    "dependencies": "The source comparison uses the threshold definition and upper bound on page two, Equation Three and the witness definitions on page three, and the explicit question on page eleven.",
+    "domains": "Sizes are natural numbers, and both the coefficient and witness ratios are real. Graph vertices are finite indices, fixed-point coordinates are real, and eigenvalues are tested over the complex numbers.",
+    "nonvacuity": "The size quantifier has arbitrarily large instances. At every size above the cutoff the target requires a graph, parameters and a positive solution with the specified spectral and determinant conditions.",
+    "preparer": "site-publication-f4373cf265a81e081045f67736de0f923933ebb4",
+    "reviewer": "site-review-fFhBm3SsgWqCH74XsQy6t4UB-CmAZAbW9wY_RD_JcQU",
+    "source_sha256": "aaace4ff1acb6fcd5f528a0e046c4037f5dd0407d7b7816bf08f578585a973b6",
+    "target_digest": "f3c0d245720db4cf9f0629d78354c5ca5402f3fdf2191a3a7ed5285e85532110"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weida Liu"
+    ],
+    "locator": "Weida Liu, arXiv:2612.00072v2. Section Five, page eleven, final sentence of the opening paragraph, the logarithmic lower-bound alternative. The threshold is defined in Section One, page two. The matrix and witness conditions are in Section Two, page three, Equation Three and the paragraph before Lemma Two dot One.",
+    "path": "README.md",
+    "prior_credit": "Weida Liu posed the logarithmic lower-bound question and established qualitative divergence in Theorem One dot One. Liu credits J. Geneson for the linear upper bound. Trureturing proves the logarithmic lower bound by constructing a witness at each sufficiently large integer size.",
+    "revision": "f4373cf265a81e081045f67736de0f923933ebb4",
+    "sha256": "aaace4ff1acb6fcd5f528a0e046c4037f5dd0407d7b7816bf08f578585a973b6"
+  },
+  "source_digest": "aaace4ff1acb6fcd5f528a0e046c4037f5dd0407d7b7816bf08f578585a973b6",
+  "sources": {
+    "README.md": {
+      "sha256": "aaace4ff1acb6fcd5f528a0e046c4037f5dd0407d7b7816bf08f578585a973b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Basic.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen scoped Matrix\n\n/-- The matrix `I - W` in Liu's equation (3), at a binary non-edge matrix `N`. -/\nnoncomputable def liuCtlnMatrix {n : ℕ} (N : Matrix (Fin n) (Fin n) ℝ) (ε δ : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  ε • (1 : Matrix (Fin n) (Fin n) ℝ) + Matrix.of (fun _ _ => 1 - ε) + (δ + ε) • N\n\n/-- Global nondegeneracy with unit drive, including the Cramer determinants. -/\ndef liuCtlnNondegenerate {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ s : Finset (Fin n), s.Nonempty →\n    let B : Matrix ↥s ↥s ℝ := A.submatrix (fun i : ↥s => i.val) (fun j : ↥s => j.val)\n    B.det ≠ 0 ∧ ∀ j : ↥s, (B.updateCol j (fun _ => 1)).det ≠ 0\n\n/-- The complex spectrum lies in the open right half-plane. -/\ndef liuCtlnPositiveStable {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∀ z : ℂ, z.re ≤ 0 → (z • (1 : Matrix (Fin n) (Fin n) ℂ) - A).det ≠ 0\n\n/-- An exact-size, nondegenerate, non-clique CTLN with a stable full-support fixed point. -/\ndef liuCtlnHasWitness (n : ℕ) (q : ℝ) : Prop :=\n  1 < q ∧\n    ∃ N : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, N i j = 0 ∨ N i j = 1) ∧\n      (∀ i, N i i = 0) ∧\n      (∃ target source, target ≠ source ∧ N target source = 1) ∧\n      ∃ ε δ : ℝ, 0 < ε ∧ ε < 1 ∧ 0 < δ ∧ ε < δ / (1 + δ) ∧\n        δ * (1 - ε) / ε = q ∧\n        let A := liuCtlnMatrix N ε δ\n        (∃ x : Fin n → ℝ, (∀ i, 0 < x i) ∧ A *ᵥ x = 1) ∧\n        liuCtlnPositiveStable (A.map Complex.ofReal) ∧ liuCtlnNondegenerate A\n\n/-- Section 5 of arXiv:2612.00072v2, the logarithmic lower-bound question. -/\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n    ∃ q : ℝ, a * Real.log (n : ℝ) ≤ q ∧ liuCtlnHasWitness n q\n",
+    "state": "preparing",
+    "target_digest": "f3c0d245720db4cf9f0629d78354c5ca5402f3fdf2191a3a7ed5285e85532110"
+  },
+  "target_id": "proposition"
+}
